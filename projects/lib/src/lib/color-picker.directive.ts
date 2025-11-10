@@ -186,6 +186,10 @@ export class ColorPickerDirective implements OnChanges, OnDestroy {
         this.dialog.setPresetConfig(this.cpPresetLabel, this.cpPresetColors)
       }
     }
+
+    if (changes.cpPosition) {
+      this.dialog.position = this.cpPosition;
+    }
   }
 
   public openDialog(): void {
