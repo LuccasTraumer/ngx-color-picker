@@ -1,6 +1,7 @@
 import {
   Component,
   OnInit,
+  OnChanges,
   OnDestroy,
   AfterViewInit,
   ViewChild,
@@ -11,7 +12,8 @@ import {
   TemplateRef,
   NgZone,
   PLATFORM_ID,
-  inject
+  inject,
+  SimpleChanges
 } from '@angular/core'
 
 import {
@@ -49,7 +51,7 @@ const SUPPORTS_TOUCH = typeof window !== 'undefined' && 'ontouchstart' in window
   encapsulation: ViewEncapsulation.None,
   imports: [SliderDirective, TextDirective, NgIf, NgForOf, NgTemplateOutlet]
 })
-export class ColorPickerComponent implements OnInit, OnDestroy, AfterViewInit {
+export class ColorPickerComponent implements OnInit, OnDestroy, OnChanges AfterViewInit {
   private ngZone = inject(NgZone)
 
   private elRef = inject(ElementRef)
@@ -192,6 +194,12 @@ export class ColorPickerComponent implements OnInit, OnDestroy, AfterViewInit {
     this.window = this.document.defaultView
     this.eyeDropperSupported =
       isPlatformBrowser(this.platformId) && 'EyeDropper' in this.window
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if(changes.position) {
+      this.setDialogPosition();
+    } 
   }
 
   ngOnInit(): void {
